@@ -1,28 +1,19 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
+<p align="center">
+  <img src="assets/banner.svg" width="100%" alt="verify-anything — Make AI agents prove every change on the real app">
+</p>
 
-# verify-anything
+<p align="center">
+  <a href="https://github.com/atpaawej/verify-anything/stargazers"><img src="https://img.shields.io/github/stars/atpaawej/verify-anything?style=flat-square&color=3fb950&labelColor=161b22" alt="GitHub stars"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-8b949e?style=flat-square&labelColor=161b22" alt="MIT License"></a>
+  <a href="skills/"><img src="https://img.shields.io/badge/skills-2_Markdown_files-58a6ff?style=flat-square&labelColor=161b22" alt="2 Markdown skills"></a>
+</p>
 
-Make any repo impossible to "ship blind."
+<p align="center">
+  Two pure-Markdown agent skills inspired by <strong>T3 Code's</strong> verification culture.<br>
+  Plug them into any repo so your AI agent runs the real app, clicks through the flow, inspects the result, and checks the backend before calling a task done.
+</p>
 
-Two small, pure-Markdown skills inspired by **T3 Code's** verification culture — where agents don't stop at *"tests pass."* They actually run the app as a user would, click through the flow, inspect how it looks, check the backend, and account for every surface before claiming something works.
-
-No runner framework. No test/scenario lock-in. No giant rulebooks.
-
-## The whole secret
-
-T3 Code's verification feels unusually strong because of two things working together:
-
-1. **The app is easy and safe to run.** Isolated state, clear startup, free/local stand-ins for paid or external deps, and zero risk to live data.
-2. **Skipping real-app proof is unacceptable.** A short, always-loaded stance in `AGENTS.md` (with `CLAUDE.md` pointing to `@AGENTS.md`) keeps every agent honest on every task — even tiny changes.
-
-Everything else is just making those two things true in *your* repo, whether it's a web app, CLI, API, mobile app, desktop app, or something deployed to a preview/staging URL.
-
-## Skills
-
-| Skill | What it does |
-| --- | --- |
-| [`skills/verify-setup`](skills/verify-setup/SKILL.md) | Sets up verification in any repo. Thinks through it with you (or decides everything if you'd rather not), **makes the app easy and safe to run on the first pass**, and leaves behind only the minimal Markdown that earns its keep. |
-| [`skills/verify`](skills/verify/SKILL.md) | The verification mindset for any change: *"tests pass" is not evidence.* Run the real surface as a user would, inspect UI and backend behavior, hit every surface, and improve the setup deliberately when something feels rough. |
+---
 
 ## Install
 
@@ -30,15 +21,53 @@ Everything else is just making those two things true in *your* repo, whether it'
 npx skills add atpaawej/verify-anything
 ```
 
-Or paste this prompt into your AI agent:
+Or paste this straight into your AI agent:
 
-> Run `npx skills add atpaawej/verify-anything` to install the skills, then run `verify-setup`.
+```text
+Run `npx skills add atpaawej/verify-anything` to install the skills, then run `verify-setup`.
+```
 
-## Quick start
+Works with **T3 Code**, **Claude Code**, **Cursor**, **Codex**, **OpenCode**, and any coding agent that supports skills or `AGENTS.md`.
 
-1. Run **`verify-setup`** once in your repo.
-2. Let the agent think through your repo with you (or tell it to decide everything). It will leave behind only what your repo actually needs — typically a tiny local verify skill and a few sharp lines in `AGENTS.md`.
-3. From then on, every change gets proved on the real thing — and whenever verification feels awkward or misses something, tighten the setup deliberately over time.
+---
+
+## Why this exists
+
+| Typical AI agent | With `verify-anything` |
+| --- | --- |
+| Runs unit tests and says *"Done! Tests pass."* | Launches the real app on isolated state and walks the flow like a user |
+| Stops at a toast, a compile, or mocked output | Checks rendered UI **and** persisted backend state |
+| Fixes web and forgets CLI, mobile, or API | Accounts for **every surface** the product ships |
+| Touches your live DB or runs `pkill -f` | Uses isolated fixtures/fakes and kills only PIDs it spawned |
+| Adds brittle one-off tests for tiny fixes | Keeps proof separate from permanent tests |
+
+---
+
+## How it works
+
+T3 Code's verification works because of two simple habits:
+
+1. **Make the app easy and safe to run.** Clear startup, a real readiness signal, isolated state, and free/local stand-ins for paid or external dependencies.
+2. **Make skipping real-app proof unacceptable.** A few sharp, always-loaded lines in `AGENTS.md` (with `CLAUDE.md` importing `@AGENTS.md`) keep every agent honest on every task — even tiny edits.
+
+These two skills bring that exact habit to any repo:
+
+| Skill | Job |
+| --- | --- |
+| [`verify-setup`](skills/verify-setup/SKILL.md) | Inspects your repo, collaborates with you (or decides everything if you prefer), **removes startup and isolation friction on the first pass**, leaves behind a minimal local verify skill + a few lines in `AGENTS.md`, and runs the setup once to prove it works. |
+| [`verify`](skills/verify/SKILL.md) | The verification discipline for any change: *"tests pass" is never proof.* Run a real pass on every affected surface, verify backend side effects, keep permanent tests lean, and tighten the setup deliberately when a run reveals friction. |
+
+---
+
+## Works for anything you ship
+
+- **Web apps** — real browser pass, layout/ergonomics check, before/after captures
+- **CLIs & TUIs** — freshly built binary in an isolated temp dir, stdout/stderr/exit code
+- **APIs & backends** — real requests against isolated state and fake sinks
+- **Mobile & desktop** — real simulator, emulator, or app build
+- **Preview & staging** — when hosting, auth redirects, webhooks, or edge behavior matter
+
+---
 
 ## License
 
