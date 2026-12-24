@@ -32,7 +32,7 @@ npx skills add atpaawej/verify-anything
 
 Or paste this prompt into your AI agent:
 
-> Install the `verify-setup` and `verify` skills from `https://github.com/atpaawej/verify-anything` into this repository's skills directory (`.agents/skills/`, `.claude/skills/`, or `.cursor/skills/` — whichever this repo uses), then run `verify-setup`.
+> Run `npx skills add atpaawej/verify-anything` to install the skills, then run `verify-setup`.
 
 ## Quick start
 
