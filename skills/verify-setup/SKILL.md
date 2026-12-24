@@ -21,16 +21,17 @@ Make verification fast and safe directly in the repo instead of merely describin
 
 - Provide one clear start path against the real **surface** (dev server, built binary, simulator, or preview/staging URL) and define the **readiness signal**.
 - Keep runs inside a **safe boundary** (separate database branch, copied state, or test accounts/targets) while keeping real services real wherever harmless. Add a **stand-in** only for calls that would harm real users, corrupt state, or incur real cost.
+- Check that you can drive every **surface** (shell covers CLIs and APIs; UI, mobile, and desktop need a driver). Prefer your harness's built-in tool first; if none is available, offer to install or configure one (e.g., Playwright MCP or Chrome DevTools MCP for web, or a simulator/device driver for mobile).
 - Make cleanup target only spawn-captured or session-owned processes.
 - Keep any code or config edits strictly as small as needed to unlock safe verification.
 
-**Done when:** the app starts cleanly to its **readiness signal** inside a **safe boundary** without risking real user data or irreversible side effects — or each remaining blocker is explicitly named.
+**Done when:** the app starts cleanly to its **readiness signal** inside a **safe boundary**, each **surface** has a usable driver, and real user data and irreversible side effects stay protected — or each remaining blocker is explicitly named.
 
 ## 3. Leave behind minimal guidance
 
 Create files lazily — only what earns its keep for a cold agent:
 
-1. **A short repo-local verify skill** (e.g., `.agents/skills/verify/SKILL.md`, matching the repo's convention) holding only what a cold agent would get wrong: how to start, wait for the **readiness signal**, stay inside the **safe boundary**, run a **real pass**, inspect UI and backend state, and stop safely.
+1. **A short repo-local verify skill** (e.g., `.agents/skills/verify/SKILL.md`, matching the repo's convention) holding only what a cold agent would get wrong: how to start, wait for the **readiness signal**, stay inside the **safe boundary**, which driver to use per **surface**, run a **real pass**, inspect UI and backend state, and stop safely.
 2. **A few sharp, always-loaded lines in `AGENTS.md`** (with `CLAUDE.md` importing `@AGENTS.md` if the repo uses it):
    - Point to the local verify skill.
    - Require a **real pass** on every affected **surface** before claiming done (a passing build or test is never **proof**).
