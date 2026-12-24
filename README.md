@@ -35,10 +35,10 @@ Works with **T3 Code**, **Claude Code**, **Cursor**, **Codex**, **OpenCode**, an
 
 | Typical AI agent | With `verify-anything` |
 | --- | --- |
-| Runs unit tests and says *"Done! Tests pass."* | Launches the real app on isolated state and walks the flow like a user |
+| Runs unit tests and says *"Done! Tests pass."* | Launches the real app inside a safe boundary and walks the flow like a user |
 | Stops at a toast, a compile, or mocked output | Checks rendered UI **and** persisted backend state |
 | Fixes web and forgets CLI, mobile, or API | Accounts for **every surface** the product ships |
-| Touches your live DB or runs `pkill -f` | Uses isolated fixtures/fakes and kills only PIDs it spawned |
+| Touches your live DB or runs `pkill -f` | Uses a DB branch/copied state, keeps harmless services real, and kills only owned PIDs |
 | Adds brittle one-off tests for tiny fixes | Keeps proof separate from permanent tests |
 
 ---
@@ -47,7 +47,7 @@ Works with **T3 Code**, **Claude Code**, **Cursor**, **Codex**, **OpenCode**, an
 
 T3 Code's verification works because of two simple habits:
 
-1. **Make the app easy and safe to run.** Clear startup, a real readiness signal, isolated state, and free/local stand-ins for paid or external dependencies.
+1. **Make the app easy and safe to run.** Clear startup, a real readiness signal, and a safe boundary (DB branch, copied state, or test targets) — using stand-ins only when real calls are harmful, irreversible, or costly.
 2. **Make skipping real-app proof unacceptable.** A few sharp, always-loaded lines in `AGENTS.md` (with `CLAUDE.md` importing `@AGENTS.md`) keep every agent honest on every task — even tiny edits.
 
 These two skills bring that exact habit to any repo:
@@ -63,7 +63,7 @@ These two skills bring that exact habit to any repo:
 
 - **Web apps** — real browser pass, layout/ergonomics check, before/after captures
 - **CLIs & TUIs** — freshly built binary in an isolated temp dir, stdout/stderr/exit code
-- **APIs & backends** — real requests against isolated state and fake sinks
+- **APIs & backends** — real requests inside a safe boundary (real DB branch or copied state)
 - **Mobile & desktop** — real simulator, emulator, or app build
 - **Preview & staging** — when hosting, auth redirects, webhooks, or edge behavior matter
 
