@@ -56,8 +56,14 @@ These two skills bring that exact habit to any repo:
 
 | Skill | Job |
 | --- | --- |
-| [`verify-setup`](skills/verify-setup/SKILL.md) | Inspects your repo, collaborates with you (or decides everything if you prefer), **removes startup and isolation friction on the first pass**, leaves behind a minimal local verify skill + a few lines in `AGENTS.md`, and runs the setup once to prove it works. |
+| [`verify-setup`](skills/verify-setup/SKILL.md) | Inspects your repo, loads **only the matching surface playbooks** ([`references/`](skills/verify-setup/references/)) and safe-boundary patterns, **removes startup and isolation friction on the first pass**, leaves behind a minimal local verify skill + `AGENTS.md` lines from [`templates/`](skills/verify-setup/templates/), and runs the setup once to prove it works. |
 | [`verify`](skills/verify/SKILL.md) | The verification discipline for any change: *"tests pass" is never proof.* Run a real pass on every affected surface, verify backend side effects, keep permanent tests lean, and tighten the setup deliberately when a run reveals friction. |
+
+### Surface playbooks (loaded on demand by `verify-setup`)
+
+- [`safe-boundaries.md`](skills/verify-setup/references/safe-boundaries.md) — DB isolation, local sinks for harmful/costly calls, synthetic auth, and PID-owned cleanup
+- [`web-and-fullstack.md`](skills/verify-setup/references/web-and-fullstack.md) · [`api-and-workers.md`](skills/verify-setup/references/api-and-workers.md) · [`cli-and-tui.md`](skills/verify-setup/references/cli-and-tui.md) · [`library-and-sdk.md`](skills/verify-setup/references/library-and-sdk.md)
+- [`desktop-and-mobile.md`](skills/verify-setup/references/desktop-and-mobile.md) · [`data-and-pipelines.md`](skills/verify-setup/references/data-and-pipelines.md) · [`plugins-and-extensions.md`](skills/verify-setup/references/plugins-and-extensions.md)
 
 ---
 
