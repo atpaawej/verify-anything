@@ -2,16 +2,18 @@
   <img src="assets/banner.svg" width="100%" alt="verify-anything — Make AI agents prove every change on the real app">
 </p>
 
+<h1 align="center">verify-anything — Real-App Verification Skills for AI Coding Agents</h1>
+
 <p align="center">
   <a href="https://github.com/atpaawej/verify-anything/stargazers"><img src="https://img.shields.io/github/stars/atpaawej/verify-anything?style=flat-square&color=3fb950&labelColor=161b22" alt="GitHub stars"></a>
+  <a href="https://atpaawej.github.io/verify-anything/"><img src="https://img.shields.io/badge/docs-GitHub_Pages-3fb950?style=flat-square&labelColor=161b22" alt="Documentation site"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-8b949e?style=flat-square&labelColor=161b22" alt="MIT License"></a>
   <a href="skills/"><img src="https://img.shields.io/badge/skills-2_Markdown_files-58a6ff?style=flat-square&labelColor=161b22" alt="2 Markdown skills"></a>
 </p>
 
-<p align="center">
-  Two pure-Markdown agent skills inspired by <strong>T3 Code's</strong> verification culture.<br>
-  Plug them into any repo so your AI agent runs the real app, clicks through the flow, inspects the result, and checks the backend before calling a task done.
-</p>
+**`verify-anything`** (by [atpaawej](https://github.com/atpaawej/verify-anything)) is a pair of pure-Markdown AI agent skills inspired by **T3 Code's** verification culture. Plug them into any repo so your AI coding agent runs the real app, clicks through the changed flow, inspects the rendered UI, and checks persisted backend state before calling a task done.
+
+> Docs & overview: [atpaawej.github.io/verify-anything](https://atpaawej.github.io/verify-anything/) · Domain terms: [GLOSSARY.md](GLOSSARY.md)
 
 ---
 
@@ -66,6 +68,19 @@ These two skills bring that exact habit to any repo:
 - **APIs & backends** — real requests inside a safe boundary (real DB branch or copied state)
 - **Mobile & desktop** — real simulator, emulator, or app build
 - **Preview & staging** — when hosting, auth redirects, webhooks, or edge behavior matter
+
+---
+
+## FAQ
+
+**What is `verify-anything`?**
+`verify-anything` (by [atpaawej](https://github.com/atpaawej/verify-anything)) is an open-source, MIT-licensed pair of pure-Markdown skills (`verify-setup` and `verify`) that make AI coding agents verify every change on the real running app instead of stopping at unit tests.
+
+**How is `verify-anything` different from unit tests?**
+Unit tests are permanent automated checks committed to the repo. `verify-anything` produces concrete proof from a real pass on the live target inside a safe boundary — checking rendered UI and persisted backend state — while keeping permanent tests lean.
+
+**Which AI coding agents are supported?**
+T3 Code, Claude Code, Cursor, Codex, OpenCode, and any coding agent that supports Markdown skills or `AGENTS.md`.
 
 ---
 

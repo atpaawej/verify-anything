@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>verify-anything — Real-App Verification Skills for AI Coding Agents</title>
+  <meta name="description" content="verify-anything (by atpaawej) is a pair of pure-Markdown skills that make AI coding agents verify every change on the real app — web, CLI, API, mobile, and desktop. Inspired by T3 Code.">
+  <link rel="canonical" href="https://atpaawej.github.io/verify-anything/">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="verify-anything — Real-App Verification Skills for AI Coding Agents">
+  <meta property="og:description" content="Stop shipping blind. Two pure-Markdown agent skills that make Claude Code, Codex, Cursor, OpenCode, and T3 Code prove every change on the real app.">
+  <meta property="og:url" content="https://atpaawej.github.io/verify-anything/">
+  <meta property="og:image" content="https://atpaawej.github.io/verify-anything/assets/banner.svg">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="verify-anything — Real-App Verification Skills for AI Coding Agents">
+  <meta name="twitter:description" content="Two pure-Markdown skills inspired by T3 Code that make AI agents run the real app, inspect the result, and check backend state before calling a task done.">
+  <meta name="twitter:image" content="https://atpaawej.github.io/verify-anything/assets/banner.svg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "verify-anything",
+        "alternateName": "atpaawej/verify-anything",
+        "description": "Two pure-Markdown AI coding agent skills inspired by T3 Code that make agents run the real app inside a safe boundary and prove every change on every affected surface.",
+        "url": "https://atpaawej.github.io/verify-anything/",
+        "codeRepository": "https://github.com/atpaawej/verify-anything",
+        "license": "https://github.com/atpaawej/verify-anything/blob/main/LICENSE",
+        "programmingLanguage": "Markdown",
+        "runtimePlatform": ["T3 Code", "Claude Code", "Codex", "Cursor", "OpenCode"],
+        "author": {
+          "@type": "Person",
+          "name": "atpaawej",
+          "url": "https://github.com/atpaawej"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is verify-anything?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "verify-anything (by atpaawej) is an open-source, MIT-licensed pair of pure-Markdown skills (verify-setup and verify) that teach AI coding agents to verify every code change on the real running app rather than stopping at unit tests or mocked output."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is verify-anything different from unit tests?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Unit tests are permanent automated checks committed to the repo. verify-anything produces real-app proof by running the actual UI, CLI, API, mobile, or desktop target inside a safe boundary, verifying both visible behavior and persisted backend state, while keeping permanent tests lean."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which AI coding agents work with verify-anything?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "verify-anything works with T3 Code, Claude Code, Cursor, Codex, OpenCode, and any coding agent that supports Markdown skills or AGENTS.md."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I install verify-anything?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Run `npx skills add atpaawej/verify-anything` in your repository, then invoke `verify-setup` to inspect your app, remove startup and isolation friction, and leave behind a minimal local verify skill and AGENTS.md rules."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #f0f6fc;
+      --text-muted: #8b949e;
+      --text-body: #c9d1d9;
+      --green: #3fb950;
+      --blue: #58a6ff;
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text-body);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    header.hero {
+      text-align: center;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .banner {
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      display: block;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 3.6vw, 2.4rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin: 0 0 14px;
+    }
+
+    .lead {
+      max-width: 680px;
+      margin: 0 auto 24px;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+    }
+
+    .install-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-family: var(--mono);
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    .install-box .prompt { color: var(--green); }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .btn.primary {
+      background: var(--green);
+      border-color: var(--green);
+      color: #0d1117;
+    }
+
+    .btn:hover { text-decoration: none; opacity: 0.92; }
+
+    section {
+      padding: 40px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      color: var(--text);
+      margin: 0 0 14px;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      color: var(--text);
+      margin: 22px 0 6px;
+    }
+
+    p { margin: 0 0 14px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .card h3 { margin-top: 0; font-family: var(--mono); color: var(--green); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    pre {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    ul { padding-left: 20px; margin: 10px 0 0; }
+    li { margin-bottom: 8px; }
+
+    footer {
+      padding-top: 28px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <img class="banner" src="assets/banner.svg" alt="verify-anything — Stop shipping blind. Make AI agents prove every change on the real app.">
+      <h1>verify-anything — Real-App Verification Skills for AI Coding Agents</h1>
+      <p class="lead">
+        <strong>verify-anything</strong> (by atpaawej) is an open-source, MIT-licensed pair of pure-Markdown skills inspired by T3 Code. Plug them into any repo so AI coding agents run the real app inside a safe boundary, inspect rendered UI and persisted backend state, and prove every change before calling a task done.
+      </p>
+      <div class="install-box"><span class="prompt">$</span><span>npx skills add atpaawej/verify-anything</span></div>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/atpaawej/verify-anything">View on GitHub</a>
+        <a class="btn" href="https://github.com/atpaawej/verify-anything/blob/main/skills/verify-setup/SKILL.md">verify-setup Skill</a>
+        <a class="btn" href="https://github.com/atpaawej/verify-anything/blob/main/skills/verify/SKILL.md">verify Skill</a>
+        <a class="btn" href="https://github.com/atpaawej/verify-anything/blob/main/GLOSSARY.md">Glossary</a>
+      </div>
+    </header>
+
+    <section id="why">
+      <h2>Why verify-anything exists</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Typical AI agent</th>
+            <th>With verify-anything</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Runs unit tests and says <em>"Done! Tests pass."</em></td>
+            <td>Launches the real app inside a safe boundary and walks the flow like a user</td>
+          </tr>
+          <tr>
+            <td>Stops at a toast, a compile, or mocked output</td>
+            <td>Checks rendered UI <strong>and</strong> persisted backend state</td>
+          </tr>
+          <tr>
+            <td>Fixes web and forgets CLI, mobile, or API</td>
+            <td>Accounts for <strong>every surface</strong> the product ships</td>
+          </tr>
+          <tr>
+            <td>Touches your live DB or runs <code>pkill -f</code></td>
+            <td>Uses a DB branch/copied state, keeps harmless services real, and kills only owned PIDs</td>
+          </tr>
+          <tr>
+            <td>Adds brittle one-off tests for tiny fixes</td>
+            <td>Keeps real-app proof separate from permanent tests</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="skills">
+      <h2>Two pure-Markdown skills</h2>
+      <p>Works with <strong>T3 Code</strong>, <strong>Claude Code</strong>, <strong>Cursor</strong>, <strong>Codex</strong>, <strong>OpenCode</strong>, and any coding agent that supports Markdown skills or <code>AGENTS.md</code>.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>verify-setup</h3>
+          <p>Inspects your repo, collaborates with you (or decides everything if you prefer), removes startup and isolation friction on the first pass, leaves behind a minimal local verify skill plus concise rules in <code>AGENTS.md</code>, and runs the setup once to prove it works.</p>
+        </article>
+        <article class="card">
+          <h3>verify</h3>
+          <p>The verification discipline for any change: <em>"tests pass" is never proof.</em> Runs a real pass on every affected surface, verifies backend side effects, keeps permanent tests lean, and tightens the setup when a run reveals friction.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="install">
+      <h2>Quick start</h2>
+      <p>Install from your repository root, or paste this prompt straight into your AI coding agent:</p>
+      <pre>Run `npx skills add atpaawej/verify-anything` to install the skills, then run `verify-setup`.</pre>
+    </section>
+
+    <section id="surfaces">
+      <h2>Works for anything you ship</h2>
+      <ul>
+        <li><strong>Web apps</strong> — real browser pass, layout/ergonomics check, before/after captures</li>
+        <li><strong>CLIs &amp; TUIs</strong> — freshly built binary in an isolated temp dir, stdout/stderr/exit code</li>
+        <li><strong>APIs &amp; backends</strong> — real requests inside a safe boundary (real DB branch or copied state)</li>
+        <li><strong>Mobile &amp; desktop</strong> — real simulator, emulator, or app build</li>
+        <li><strong>Preview &amp; staging</strong> — when hosting, auth redirects, webhooks, or edge behavior matter</li>
+      </ul>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <h3>What is verify-anything?</h3>
+      <p><code>verify-anything</code> (by <a href="https://github.com/atpaawej/verify-anything">atpaawej</a>) is an open-source, MIT-licensed pair of pure-Markdown skills (<code>verify-setup</code> and <code>verify</code>) that make AI coding agents verify every change on the real running app instead of stopping at unit tests.</p>
+
+      <h3>How is verify-anything different from unit tests?</h3>
+      <p>Unit tests are permanent automated checks committed to the repo. <code>verify-anything</code> produces concrete proof from a real pass on the live target inside a safe boundary — checking rendered UI and persisted backend state — while keeping permanent tests lean.</p>
+
+      <h3>Which AI coding agents are supported?</h3>
+      <p>T3 Code, Claude Code, Cursor, Codex, OpenCode, and any coding agent that supports Markdown skills or <code>AGENTS.md</code>.</p>
+    </section>
+
+    <footer>
+      <p>MIT License · <a href="https://github.com/atpaawej/verify-anything">github.com/atpaawej/verify-anything</a></p>
+    </footer>
+  </main>
+</body>
+</html>
